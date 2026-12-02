@@ -454,12 +454,12 @@ pip-deps = [
     "rooster>=0.1.1",
     "rust-just>=1.59.0",
     "twine>=7.0.0",
-    "ty>=0.0.108",
+    "ty>=0.0.110",
     # include here to sync deps with tools/sync_pyproject_min_version.py
     "cogapp>=3.6.1",
     "cruft>=2.16.0",
     "nbqa>=1.10.0",
-    "packaging>=26.3",
+    "packaging>=26.4",
     "requirements-parser>=0.13.1",
 ]
 groups = [
