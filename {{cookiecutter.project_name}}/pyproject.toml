@@ -520,7 +520,8 @@ pip-deps = [
     "prek>=0.6.0",
     "pyrefly>=1.5.1",
     "pyright>=1.1.414",
-    "rooster>=0.2.0",
+    # sync-pyproject-min-versions: ignore[rooster]
+    "rooster>=0.1.1",
     "rust-just>=1.59.0",
     "twine>=7.0.0",
     "ty>=1.0.0",
