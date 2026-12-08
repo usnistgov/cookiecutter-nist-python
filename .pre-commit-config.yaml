@@ -88,7 +88,7 @@ repos:
         exclude: *exclude_template
         args: ["--no-schema"]
   - repo: https://github.com/tox-dev/pyproject-fmt
-    rev: "v2.31.3"
+    rev: "v2.31.4"
     hooks:
       - id: pyproject-fmt
         exclude: *exclude_template
@@ -180,7 +180,7 @@ repos:
           - "--custom-command=prek run pyproject2conda-project --all-files"
   # ** uv
   - repo: https://github.com/astral-sh/uv-pre-commit
-    rev: "0.13.10"
+    rev: "0.13.11"
     hooks:
       - id: uv-lock
         alias: requirements
