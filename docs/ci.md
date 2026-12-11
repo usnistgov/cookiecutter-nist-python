@@ -29,6 +29,14 @@ Add the token to the github repo `pull-request`environment using either:
   gh secret set PAT --env pull-request
   ```
 
+## Allow `pull_request_target` for `check-pr` workflow
+
+The `check-pr.yml` workflow uses `pull_request_target` to add tags to the PR.
+Allow this by setting a policy on github from `Setting -> Actions -> Policies`.
+Activate a new policy for `.github/workflows/check-pr.yml` and select
+`Restrict events` checkbox. Note that if applying to multiple repos, you can
+create it once, export policy, then import into other repos.
+
 ## Trusted publishing
 
 Generated repos use [trusted publishing] to release the code to [pypi] and
