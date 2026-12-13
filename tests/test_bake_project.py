@@ -1,8 +1,13 @@
 from __future__ import annotations
 
+import hashlib
+import json
 import logging
+import runpy
 from pathlib import Path
+from types import SimpleNamespace
 from typing import TYPE_CHECKING
+from unittest.mock import patch
 
 import pytest
 
@@ -126,6 +131,31 @@ def test_baked_create(example_path: Path) -> None:
     use_jupyter = "nojupyter" not in example_path.name
 
     check_directory(path=example_path, extra_files=extra_files, use_jupyter=use_jupyter)
+
+
+def test_baked_conda_cache_create(example_path: Path, tmp_path: Path) -> None:
+    # Nox runs outside the test environment. The rendered helper only needs its logger.
+    with patch.dict("sys.modules", {"nox.logger": SimpleNamespace(logger=logger)}):
+        tools = runpy.run_path(str(example_path / "tools" / "noxtools.py"))
+    check = tools["check_for_change_manager"]
+
+    env = tmp_path / "env.yaml"
+    cache = tmp_path / "env.json"
+    env.write_bytes(b"dependencies: [python]\n")
+
+    # Start with the old MD5 fingerprint of the same file.
+    cache.write_bytes(b'{"env.yaml": "959a48e86a8aecc8e1041626c28c5269"}')
+    with check(env, hash_path=cache) as changed:
+        assert changed
+    expected = hashlib.sha256(env.read_bytes()).hexdigest()
+    assert json.loads(cache.read_bytes()) == {env.name: expected}
+
+    with check(env, hash_path=cache) as changed:
+        assert not changed
+
+    env.write_bytes(b"dependencies: [python, pytest]\n")
+    with check(env, hash_path=cache) as changed:
+        assert changed
 
 
 @pytest.mark.disable
