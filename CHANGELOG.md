@@ -2,8 +2,19 @@
 
 <!-- markdownlint-disable-file -->
 
-
 Changelog for `cookiecutter-nist-python`
+
+## 0.15.2
+
+Released on 2026-12-14.
+
+### Bug fixes
+
+- fix: use SHA-256 for the Nox Conda environment cache ([#460](https://github.com/usnistgov/cookiecutter-nist-python/pull/460))
+
+### Contributors
+
+- [@goncharom](https://github.com/goncharom)
 
 ## 0.15.1
 
