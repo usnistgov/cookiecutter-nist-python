@@ -517,14 +517,14 @@ pip-deps = [
     {%- if cookiecutter.use_jupyter %}
     "nbqa>=1.10.0",
     {%- endif %}
-    "prek>=0.6.0",
+    "prek>=0.6.1",
     "pyrefly>=1.5.2",
     "pyright>=1.1.414",
     # sync-pyproject-min-versions: ignore[rooster]
     "rooster>=0.1.1",
     "rust-just>=1.59.0",
     "twine>=7.0.0",
-    "ty>=1.1.0",
+    "ty>=1.2.0",
 ]
 groups = [
     "basedpyright",
