@@ -69,7 +69,7 @@ def __answers(context: Mapping[str, Any]) -> Any:
 
 
 @CookiecutterContext.register
-def __copier(context: Mapping[str, Any]) -> bool:  # ruff:ignore[unused-function-argument]
+def __copier(context: Mapping[str, Any]) -> bool:  # ruff:ignore[unused-function-parameter]
     return True
 
 
