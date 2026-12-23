@@ -5,6 +5,7 @@ import json
 import logging
 import runpy
 from pathlib import Path
+from textwrap import dedent
 from types import SimpleNamespace
 from typing import TYPE_CHECKING
 from unittest.mock import patch
@@ -174,10 +175,22 @@ def test_baked_test(example_path: Path, nox_opts: str, nox_session_opts: str) ->
 
 def test_baked_lint(example_path: Path, nox_opts: str, nox_session_opts: str) -> None:
     if get_python_version() == DEFAULT_PYTHON:
+        # Create zizmor.yml to ignore unpinned actions
+        # These will be pinned by actions-lock
+        path_config = example_path / "zizmor.yml"
+        path_config.write_text(
+            dedent("""
+rules:
+  unpinned-uses:
+    disable: true
+            """),
+            encoding="utf-8",
+        )
         run_inside_dir(
             f"nox {nox_opts} -s lint -- {nox_session_opts} ++lint-options --stage=manual --skip=typecheck --skip check-hooks-apply --skip check-useless-excludes",
             example_path,
         )
+        path_config.unlink()
 
 
 def test_baked_docs(example_path: Path, nox_opts: str, nox_session_opts: str) -> None:
