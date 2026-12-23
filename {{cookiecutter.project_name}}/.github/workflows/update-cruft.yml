@@ -103,7 +103,7 @@ jobs:
 
       - name: Sync requirements
         if: steps.check.outputs.changed == 'true'
-        run: $UVX_COMMAND --from rust-just just lock || true
+        run: $UVX_COMMAND --from rust-just just lock --actions-lock || true
 
       - name: Create pull request
         if: steps.check.outputs.changed == 'true'
