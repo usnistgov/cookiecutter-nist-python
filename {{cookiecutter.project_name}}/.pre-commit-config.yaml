@@ -80,7 +80,7 @@ repos:
       - id: pyproject-fmt
   # ** validate (schema-store)
   - repo: https://github.com/henryiii/validate-pyproject-schema-store
-    rev: "2026.12.15"
+    rev: "2026.12.19"
     hooks:
       - id: validate-pyproject
         name: validate-pyproject-schema-store
@@ -119,7 +119,7 @@ repos:
 
   # Just
   - repo: https://github.com/wpk-nist-gov/just-pre-commit
-    rev: "v1.59.0"
+    rev: "v1.60.0"
     hooks:
       - id: justfile-format
 
@@ -173,7 +173,7 @@ repos:
 
   # * Commit message
   - repo: https://github.com/commitizen-tools/commitizen
-    rev: "v4.20.1"
+    rev: "v4.20.6"
     hooks:
       - id: commitizen
         stages: [commit-msg]
