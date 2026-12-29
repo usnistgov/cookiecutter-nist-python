@@ -33,7 +33,7 @@ jobs:
     if: needs.pre_job.outputs.should_skip != 'true'
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/checkout@v7.0.1
         with:
           persist-credentials: false
 
@@ -84,22 +84,31 @@ jobs:
       minmax-default-python-versions: ${{ steps.versions.outputs.minmax_default_python_versions }}
       all-python-version: ${{ steps.versions.outputs.all_python_versions }}
 
-  pinact:
-    name: Pin actions
+  verify-actions-lock:
+    name: Verify actions lock
     needs: pre_job
     if: needs.pre_job.outputs.should_skip != 'true'
     runs-on: ubuntu-latest
     permissions:
       contents: write # required for action
     steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/checkout@v7.0.1
         with:
           persist-credentials: false
 
+      - name: Validate actions.lock
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh extension install github/gh-actions-lock
+          gh actions-lock --verify
+
       - name: Pin actions
-        uses: suzuki-shunsuke/pinact-action@b1a1f46bb10f2908950d95f626ca8cc109e2cf7d # v3.1.0
+        uses: suzuki-shunsuke/pinact-action@v3.1.0
         with:
           skip_push: "true"
+          files: |
+            .github/actions/setup-cached-uv-and-python/action.yml
 
   zizmor:
     name: Run zizmor 🌈
@@ -108,12 +117,12 @@ jobs:
       security-events: write # Required for upload-sarif (used by zizmor-action) to upload SARIF files.
     steps:
       - name: Checkout repository
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        uses: actions/checkout@v7.0.1
         with:
           persist-credentials: false
 
       - name: Run zizmor 🌈
-        uses: zizmorcore/zizmor-action@1b4550e929643b8b26a62303c6bd64814271a4f1 # v0.9.2
+        uses: zizmorcore/zizmor-action@v0.9.2
         with:
           persona: pedantic
           inputs: |
@@ -133,7 +142,7 @@ jobs:
         session:
           - typecheck
     steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/checkout@v7.0.1
         with:
           persist-credentials: false
       - uses: $/.github/actions/setup-cached-uv-and-python
@@ -173,7 +182,7 @@ jobs:
           - "book and click and copier and nojupyter"
           - "furo and typer and copier and jupyter"
     steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/checkout@v7.0.1
         with:
           persist-credentials: false
           fetch-depth: 0 # needed for copier
@@ -186,7 +195,7 @@ jobs:
           cache-dependency-path: uv.lock
 
       - name: Prek cache
-        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        uses: actions/cache@v6.1.0
         with:
           path: |
             ~/.cache/prek
@@ -208,54 +217,7 @@ jobs:
           $NOX_COMMAND -s test-"$python_version" -- ++no-cov ++test-options -m \'"$markers"\'
         shell: bash
 
-  #     - name: Upload coverage data
-  #       uses: actions/upload-artifact@bbbca2ddaa5d8feaa63e36b76fdaad77386f024f # v7.0.0
-  #       with:
-  #         name: coverage-data-${{ matrix.os }}-${{ matrix.python-version }}
-  #         path: .nox/test-*/tmp/.coverage*
-  #         include-hidden-files: true
-  #         if-no-files-found: ignore
-
-  # coverage:
-  #   name: Combine coverage
-  #   needs:
-  #     - pre_job
-  #     - test
-  #   if: needs.pre_job.outputs.should_skip != 'true'
-  #   runs-on: ubuntu-latest
-
-  #   steps:
-  #     - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-  #       with:
-  #         persist-credentials: false
-  #     - name: Download individual coverage reports
-  #       uses: actions/download-artifact@70fc10c6e5e1ce46ad2ea6f2b72d43f7d47b13c3 # v8.0.0
-  #       with:
-  #         pattern: coverage-data-*
-  #         path: .nox
-  #         merge-multiple: true
-  #     - name: Display structure of downloaded files
-  #       run: ls -aR
-
-  #     - uses: ./.github/actions/setup-cached-uv-and-python
-  #       with:
-  #         python-version-file: ".python-version"
-  #         cache-dependency-path: requirements/lock/uvx-tools.txt
-  #     - name: Run coverage
-  #       run: |
-  #         $NOX_COMMAND -s coverage -- ++coverage combine html markdown
-  #         cat coverage.md
-  #         cat coverage.md >> "$GITHUB_STEP_SUMMARY"
-
-  #         # fail if under 100%
-  #         $NOX_COMMAND -s coverage -- ++coverage report ++coverage-options --fail-under=100
-  #       shell: bash
-  #     - name: Upload HTML report if check failed.
-  #       uses: actions/upload-artifact@bbbca2ddaa5d8feaa63e36b76fdaad77386f024f # v7.0.0
-  #       with:
-  #         name: html-report
-  #         path: htmlcov
-  #       if: ${{ failure() }}
+      # NOTE: if want to add upload coverage/coverage task, look at template ci.yml
 
   docs:
     needs: pre_job
@@ -272,7 +234,7 @@ jobs:
     if: always()
     needs:
       - pre_job
-      - pinact
+      - verify-actions-lock
       - typecheck
       - test
       # - coverage
@@ -281,7 +243,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Decide whether the needed jobs succeeded or failed
-        uses: re-actors/alls-green@b5b5b37504aa4183270bd3d855c52a67f212be35 # v1.3.0
+        uses: re-actors/alls-green@v1.3.0
         with:
           allowed-skips: "pinact,typecheck,test,coverage,docs,zizmor"
           jobs: ${{ toJSON(needs) }}
