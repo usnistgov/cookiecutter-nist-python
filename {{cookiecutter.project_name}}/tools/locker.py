@@ -227,7 +227,7 @@ def _maybe_actions_lock(
     )
     if "actions-lock" not in ext_list.stdout:
         logger.info("installing actions-lock")
-        subprocess.run(
+        _ = subprocess.run(
             [
                 "gh",
                 "extension",
