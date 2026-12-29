@@ -83,7 +83,7 @@ jobs:
       all-python-version: ${{ "{{ steps.versions.outputs.all_python_versions }}" }}
 
   verify-actions-lock:
-    name: Pin actions
+    name: Verify actions lock
     needs: pre_job
     if: needs.pre_job.outputs.should_skip != 'true'
     runs-on: ubuntu-latest
@@ -95,6 +95,8 @@ jobs:
           persist-credentials: false
 
       - name: Validate actions.lock
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           gh extension install github/gh-actions-lock
           gh actions-lock --verify
