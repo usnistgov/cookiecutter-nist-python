@@ -167,14 +167,17 @@ pyproject-upgrade-min-versions:
     uvx --from "uv-upx>=0.4.3" uv-upx upgrade run --no-sync
 
 # Sync min versions in pyproject.toml with using tools/sync_uvx_tool_min_version.py
+[group("requirements")]
 sync-pyproject-min-versions: && lock
     # sync with pyprojects
     just lint sync-pyproject-min-versions -v || true
 
 # Update/Upgrade all dependencies
+[group("requirements")]
 update-deps: (lock "--actions-lock" "--upgrade") sync-pyproject-min-versions lint-upgrade
 
 # Actions lock
+[group("requirements")]
 actions-lock *options:
     uv run tools/locker.py --actions-lock {{ options }}
 
