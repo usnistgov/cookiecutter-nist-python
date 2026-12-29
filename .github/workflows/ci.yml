@@ -112,6 +112,8 @@ jobs:
 
   zizmor:
     name: Run zizmor 🌈
+    needs: pre_job
+    if: needs.pre_job.outputs.should_skip != 'true'
     runs-on: ubuntu-latest
     permissions:
       security-events: write # Required for upload-sarif (used by zizmor-action) to upload SARIF files.
@@ -245,5 +247,5 @@ jobs:
       - name: Decide whether the needed jobs succeeded or failed
         uses: re-actors/alls-green@v1.3.0
         with:
-          allowed-skips: "pinact,typecheck,test,coverage,docs,zizmor"
+          allowed-skips: "verify-actions-lock,typecheck,test,coverage,docs,zizmor"
           jobs: ${{ toJSON(needs) }}
