@@ -4,6 +4,18 @@
 
 Changelog for `cookiecutter-nist-python`
 
+## 0.16.0
+
+Released on 2026-12-29.
+
+### Enhancements
+
+- feat: use action-lock to lock github actions ([#472](https://github.com/usnistgov/cookiecutter-nist-python/pull/472))
+
+### Contributors
+
+- [@wpk-nist-gov](https://github.com/wpk-nist-gov)
+
 ## 0.15.2
 
 Released on 2026-12-14.
