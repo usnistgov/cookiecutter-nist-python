@@ -4,6 +4,18 @@
 
 Changelog for `cookiecutter-nist-python`
 
+## 0.16.1
+
+Released on 2026-12-29.
+
+### Bug fixes
+
+- fix: bug fix in ci.yml ([#474](https://github.com/usnistgov/cookiecutter-nist-python/pull/474))
+
+### Contributors
+
+- [@wpk-nist-gov](https://github.com/wpk-nist-gov)
+
 ## 0.16.0
 
 Released on 2026-12-29.
