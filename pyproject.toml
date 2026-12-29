@@ -472,7 +472,7 @@ groups = [
 skip-package = true
 style = "requirements"
 
-[tool.uv-locker]
+[tool.locker]
 pip-compile-config-file = "requirements/uv.toml"
 scripts = [
     "noxfile.py",
@@ -481,7 +481,7 @@ scripts = [
     "tools/sync_template_uv_build_deps.py",
 ]
 
-[[tool.uv-locker.requirements]]
+[[tool.locker.requirements]]
 path = "requirements/uvx-tools.txt"
 output-file = "requirements/lock/uvx-tools.txt"
 python = "min"
