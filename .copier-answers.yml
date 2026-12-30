@@ -1,5 +1,5 @@
 # Changes here will be overwritten by Copier; NEVER EDIT MANUALLY
-_commit: v0.16.0-1-gbcda2e62
+_commit: v0.16.1-1-g1f980339
 _src_path: .
 command_line_interface: none
 conda_channel: wpk-nist
