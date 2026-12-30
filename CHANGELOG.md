@@ -4,6 +4,18 @@
 
 Changelog for `cookiecutter-nist-python`
 
+## 0.16.2
+
+Released on 2026-12-30.
+
+### Bug fixes
+
+- fix: add missing GH_TOKEN to actions-lock actions ([#476](https://github.com/usnistgov/cookiecutter-nist-python/pull/476))
+
+### Contributors
+
+- [@wpk-nist-gov](https://github.com/wpk-nist-gov)
+
 ## 0.16.1
 
 Released on 2026-12-29.
