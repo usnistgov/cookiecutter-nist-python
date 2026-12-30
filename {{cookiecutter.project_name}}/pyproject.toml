@@ -102,7 +102,7 @@ docs = [
     {%- endif %}
 ]
 # other groups
-basedpyright = [ "basedpyright>=1.40.2" ]
+basedpyright = [ "basedpyright>=1.40.3" ]
 docs-live = [
     "sphinx-autobuild",
     { include-group = "docs" },
@@ -508,7 +508,7 @@ pip-deps = [
     "conda-lock>=4.1.0",
     {%- if cookiecutter.__copier %}
     "copier-template-extensions>=0.3.4",
-    "copier>=9.19.1",
+    "copier>=9.19.2",
     {%- endif %}
     {%- if not cookiecutter.__copier %}
     "cruft>=2.16.0",
