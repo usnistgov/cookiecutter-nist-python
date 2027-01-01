@@ -96,7 +96,7 @@ year:
   type: str
   help: Copyright/creation year
 
-  default: 2026
+  default: 2027
 # [[[end]]]
 
 # * Copier options
