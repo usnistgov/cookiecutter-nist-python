@@ -15,7 +15,7 @@ dependencies:
   - cookiecutter
   - copier>=9.19.2
   - mypy>=2.5.0
-  - nox>=2026.10.20
+  - nox>=2026.12.24
   - pylint
   - pytest
   - pytest-cov
